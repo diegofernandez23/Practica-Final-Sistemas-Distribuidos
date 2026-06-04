@@ -1,7 +1,25 @@
+# Práctica Final - Sistemas Distribuidos
+
+## Descripción
+
+Proyecto desarrollado para la asignatura de **Sistemas Distribuidos** cuyo objetivo es implementar una aplicación distribuida basada en una arquitectura cliente-servidor complementada con servicios RPC y SOAP.
+
+El sistema integra diferentes mecanismos de comunicación distribuidos para gestionar usuarios, procesar operaciones remotas y ofrecer servicios auxiliares de normalización de datos.
+
 ## Autores
 
-- 100522219 - Fernández González, Diego
-- 100522293 - Peña Moñino, Blanca
+* Fernández González, Diego
+* Peña Moñino, Blanca
+
+## Tecnologías utilizadas
+
+* Lenguaje C
+* Python
+* Sockets TCP/IP
+* RPC (Remote Procedure Call)
+* SOAP Web Services
+* GCC
+* Linux
 
 ## Estructura del proyecto
 
@@ -19,9 +37,9 @@
 └── autores.txt           # Datos de los autores
 ```
 
+## Instalación
 
-
-## Instalación de dependencias (para local)
+Para instalar las dependencias necesarias en un entorno local:
 
 ```bash
 ./instalar.sh
@@ -33,15 +51,14 @@
 make
 ```
 
-Este comando genera automáticamente los ficheros RPC necesarios con `rpcgen` y
-compila los ejecutables:
+Este comando genera automáticamente los ficheros RPC necesarios mediante `rpcgen` y compila los ejecutables principales del proyecto:
 
-- `server`: servidor principal de la aplicación.
-- `log_op_server`: servidor RPC encargado del registro de operaciones.
+* `server`: servidor principal de la aplicación.
+* `log_op_server`: servidor RPC encargado del registro de operaciones.
 
 ## Ejecución
 
-Para ejecutar el sistema completo hacen falta cuatro terminales
+Para ejecutar el sistema completo son necesarias cuatro terminales.
 
 ### 1. Servicio web SOAP
 
@@ -73,8 +90,24 @@ export LOG_RPC_IP=<ip_rpc> && ./server -p <puerto>
 python3.11 client.py -s <ip_servidor> -p <puerto>
 ```
 
+## Arquitectura
+
+La aplicación combina tres mecanismos de comunicación distribuidos:
+
+* **Sockets TCP** para la comunicación entre clientes y servidor principal.
+* **RPC** para el registro y gestión de operaciones remotas.
+* **SOAP** para el servicio de normalización de datos.
+
+Esta arquitectura permite desacoplar funcionalidades y distribuir responsabilidades entre distintos componentes del sistema.
+
 ## Limpieza
+
+Para eliminar los ejecutables y ficheros generados durante la compilación:
 
 ```bash
 make clean
 ```
+
+## Resultados
+
+La práctica implementa una aplicación distribuida funcional que integra comunicación mediante sockets, RPC y servicios web SOAP, permitiendo la interacción coordinada entre múltiples componentes distribuidos.
